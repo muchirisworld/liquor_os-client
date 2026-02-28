@@ -18,6 +18,7 @@
     "db:sync": "drizzle-kit sync"
   },
   "dependencies": {
+    "@biomejs/biome": "2.2.4",
     "@base-ui/react": "^1.2.0",
     "@clerk/tanstack-react-start": "^0.27.14",
     "@clerk/themes": "^2.4.47",

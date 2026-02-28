@@ -1,12 +1,12 @@
-import { OrganizationList } from '@clerk/tanstack-react-start'
-import { createFileRoute } from '@tanstack/react-router'
+import { OrganizationList } from "@clerk/tanstack-react-start";
+import { createFileRoute } from "@tanstack/react-router";
 
 export const Route = createFileRoute(
-  '/auth/sign-in/tasks/choose-organization/',
+	"/auth/sign-in/tasks/choose-organization/",
 )({
-  component: RouteComponent,
-})
+	component: RouteComponent,
+});
 
 function RouteComponent() {
-  return <OrganizationList />
+	return <OrganizationList />;
 }

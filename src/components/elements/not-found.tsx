@@ -1,4 +1,6 @@
-import { FullWidthDivider } from "@/components/ui/full-width-divider";
+import { CompassIcon, HomeIcon } from "@hugeicons/core-free-icons";
+import { HugeiconsIcon } from "@hugeicons/react";
+import { Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import {
 	Empty,
@@ -7,9 +9,7 @@ import {
 	EmptyHeader,
 	EmptyTitle,
 } from "@/components/ui/empty";
-import { HomeIcon, CompassIcon } from "@hugeicons/core-free-icons";
-import { HugeiconsIcon } from '@hugeicons/react'
-import { Link } from "@tanstack/react-router";
+import { FullWidthDivider } from "@/components/ui/full-width-divider";
 
 export function NotFoundPage() {
 	return (
@@ -30,7 +30,7 @@ export function NotFoundPage() {
 						<EmptyContent>
 							<div className="flex gap-2">
 								<Button
-                                    render={
+									render={
 										<Link to="/">
 											<HugeiconsIcon icon={HomeIcon} data-icon="inline-start" />
 											Go Home
@@ -39,12 +39,16 @@ export function NotFoundPage() {
 								/>
 
 								<Button
-                                    variant="outline"
-                                render={
-									<Link to="/">
-										<HugeiconsIcon icon={CompassIcon} data-icon="inline-start" />
-										Explore
-									</Link>}
+									variant="outline"
+									render={
+										<Link to="/">
+											<HugeiconsIcon
+												icon={CompassIcon}
+												data-icon="inline-start"
+											/>
+											Explore
+										</Link>
+									}
 								/>
 							</div>
 						</EmptyContent>
