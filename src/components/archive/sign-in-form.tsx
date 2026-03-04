@@ -34,9 +34,8 @@ const SignInForm = () => {
 	return (
 		<form action={() => form.handleSubmit()} className="space-y-4">
 			{/* Email Field */}
-			<form.Field
-				name="email"
-				children={({ name, state, handleBlur, handleChange }) => {
+			<form.Field name="email">
+				{({ name, state, handleBlur, handleChange }) => {
 					const invalid = state.meta.errors.length > 0 && state.meta.isTouched;
 
 					return (
@@ -61,20 +60,22 @@ const SignInForm = () => {
 							</InputGroup>
 
 							{invalid &&
-								state.meta.errors.map((e, idx) => (
-									<p key={idx} className="text-sm text-destructive">
+								state.meta.errors.map((e) => (
+									<p
+										key={e?.message?.toString()}
+										className="text-sm text-destructive"
+									>
 										{e?.message}
 									</p>
 								))}
 						</div>
 					);
 				}}
-			/>
+			</form.Field>
 
 			{/* Password Field */}
-			<form.Field
-				name="password"
-				children={({ name, state, handleBlur, handleChange }) => {
+			<form.Field name="password">
+				{({ name, state, handleBlur, handleChange }) => {
 					const invalid = state.meta.errors.length > 0 && state.meta.isTouched;
 
 					return (
@@ -122,19 +123,21 @@ const SignInForm = () => {
 							</InputGroup>
 
 							{invalid &&
-								state.meta.errors.map((e, idx) => (
-									<p key={idx} className="text-sm text-destructive">
+								state.meta.errors.map((e) => (
+									<p
+										key={e?.message?.toString()}
+										className="text-sm text-destructive"
+									>
 										{e?.message}
 									</p>
 								))}
 						</div>
 					);
 				}}
-			/>
+			</form.Field>
 
-			<form.Subscribe
-				selector={(state) => [state.canSubmit, state.isSubmitting]}
-				children={([canSubmit, isSubmitting]) => (
+			<form.Subscribe selector={(state) => [state.canSubmit, state.isSubmitting]}>
+				{([canSubmit, isSubmitting]) => (
 					<Button
 						className="w-full"
 						size="lg"
@@ -144,7 +147,7 @@ const SignInForm = () => {
 						{isSubmitting ? "Signing in..." : "Sign In"}
 					</Button>
 				)}
-			></form.Subscribe>
+			</form.Subscribe>
 		</form>
 	);
 };

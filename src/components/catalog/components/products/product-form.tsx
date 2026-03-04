@@ -4,7 +4,7 @@ import {
 	PlusSignIcon,
 } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
-import { useMemo, useState } from "react";
+import { useMemo, useState, useId } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -63,6 +63,24 @@ export interface WizardData {
 	media: MediaInput[];
 }
 
+interface Category {
+	id: string;
+	name: string;
+	subcategories: Array<{ id: string; name: string }>;
+}
+
+interface Tag {
+	id: string;
+	name: string;
+}
+
+interface TagPreset {
+	id: string;
+	name: string;
+	tagName: string;
+	options: string[];
+}
+
 const STEP_LABELS: Record<WizardStep, string> = {
 	1: "Basic Info",
 	2: "Pricing",
@@ -78,9 +96,9 @@ export function ProductForm({
 	onCreated,
 	onCancel,
 }: {
-	categories: any[];
-	storeTags: any[];
-	tagPresets?: any[];
+	categories: Category[];
+	storeTags: Tag[];
+	tagPresets?: TagPreset[];
 	onCreated: () => void;
 	onCancel?: () => void;
 }) {
@@ -153,7 +171,7 @@ export function ProductForm({
 				},
 			});
 			onCreated();
-		} catch (error) {
+		} catch (_error) {
 			alert("Failed to create product. Please try again.");
 		} finally {
 			setIsSubmitting(false);
@@ -244,13 +262,20 @@ function StepBasicInfo({
 	categories: Array<{ id: string; name: string }>;
 	subcategories: Array<{ id: string; name: string }>;
 }) {
+	const nameId = useId();
+	const descId = useId();
+	const categoryId = useId();
+	const subcategoryId = useId();
+	const statusId = useId();
+
 	return (
 		<div className="space-y-4">
 			<div className="space-y-2">
-				<label className="text-xs font-medium">
+				<label htmlFor={nameId} className="text-xs font-medium">
 					Product Name <span className="text-destructive">*</span>
 				</label>
 				<Input
+					id={nameId}
 					value={data.name}
 					onChange={(e) => onChange({ name: e.target.value })}
 					placeholder="e.g., Johnnie Walker Black Label"
@@ -258,8 +283,11 @@ function StepBasicInfo({
 			</div>
 
 			<div className="space-y-2">
-				<label className="text-xs font-medium">Description</label>
+				<label htmlFor={descId} className="text-xs font-medium">
+					Description
+				</label>
 				<Textarea
+					id={descId}
 					value={data.description}
 					onChange={(e) => onChange({ description: e.target.value })}
 					placeholder="Product description…"
@@ -268,7 +296,7 @@ function StepBasicInfo({
 			</div>
 
 			<div className="space-y-2">
-				<label className="text-xs font-medium">
+				<label htmlFor={categoryId} className="text-xs font-medium">
 					Category <span className="text-destructive">*</span>
 				</label>
 				<Select
@@ -277,7 +305,7 @@ function StepBasicInfo({
 						onChange({ categoryId: v ?? "", subcategoryId: "" })
 					}
 				>
-					<SelectTrigger>
+					<SelectTrigger id={categoryId}>
 						<SelectValue>
 							{data.categoryId
 								? categories.find((c) => c.id === data.categoryId)?.name
@@ -296,12 +324,14 @@ function StepBasicInfo({
 
 			{subcategories.length > 0 && (
 				<div className="space-y-2">
-					<label className="text-xs font-medium">Subcategory</label>
+					<label htmlFor={subcategoryId} className="text-xs font-medium">
+						Subcategory
+					</label>
 					<Select
 						value={data.subcategoryId || undefined}
 						onValueChange={(v) => onChange({ subcategoryId: v ?? "" })}
 					>
-						<SelectTrigger>
+						<SelectTrigger id={subcategoryId}>
 							<SelectValue>
 								{data.subcategoryId
 									? subcategories.find((s) => s.id === data.subcategoryId)?.name
@@ -320,14 +350,16 @@ function StepBasicInfo({
 			)}
 
 			<div className="space-y-2">
-				<label className="text-xs font-medium">Status</label>
+				<label htmlFor={statusId} className="text-xs font-medium">
+					Status
+				</label>
 				<Select
 					value={data.status}
 					onValueChange={(v) =>
 						onChange({ status: (v ?? "draft") as WizardData["status"] })
 					}
 				>
-					<SelectTrigger>
+					<SelectTrigger id={statusId}>
 						<SelectValue />
 					</SelectTrigger>
 					<SelectContent>
@@ -348,10 +380,13 @@ function StepPricing({
 	data: WizardData;
 	onChange: (p: Partial<WizardData>) => void;
 }) {
+	const priceId = useId();
+	const originalPriceId = useId();
+
 	return (
 		<div className="space-y-4">
 			<div className="space-y-2">
-				<label className="text-xs font-medium">
+				<label htmlFor={priceId} className="text-xs font-medium">
 					Price <span className="text-destructive">*</span>
 				</label>
 				<div className="relative">
@@ -359,6 +394,7 @@ function StepPricing({
 						$
 					</span>
 					<Input
+						id={priceId}
 						type="number"
 						step="0.01"
 						min="0"
@@ -371,7 +407,7 @@ function StepPricing({
 			</div>
 
 			<div className="space-y-2">
-				<label className="text-xs font-medium">
+				<label htmlFor={originalPriceId} className="text-xs font-medium">
 					Compare-at Price{" "}
 					<span className="text-muted-foreground font-normal">(optional)</span>
 				</label>
@@ -380,6 +416,7 @@ function StepPricing({
 						$
 					</span>
 					<Input
+						id={originalPriceId}
 						type="number"
 						step="0.01"
 						min="0"
@@ -465,7 +502,7 @@ function StepVariants({
 }: {
 	data: WizardData;
 	onChange: (p: Partial<WizardData>) => void;
-	tagPresets?: any[];
+	tagPresets?: TagPreset[];
 }) {
 	const [newOptionName, setNewOptionName] = useState("");
 	const [newOptionValues, setNewOptionValues] = useState("");
@@ -485,7 +522,7 @@ function StepVariants({
 		setNewOptionValues("");
 	};
 
-	const usePreset = (preset: any) => {
+	const handleUsePreset = (preset: TagPreset) => {
 		const nextOptions = [
 			...data.options,
 			{ name: preset.tagName, values: preset.options },
@@ -579,21 +616,21 @@ function StepVariants({
 				</div>
 
 				<div className="space-y-3">
-					{data.options.map((opt, i) => (
-						<Card key={i} className="p-3 relative group">
+					{data.options.map((opt) => (
+						<Card key={opt.name} className="p-3 relative group">
 							<Button
 								variant="ghost"
 								size="icon"
 								className="absolute top-2 right-2 h-6 w-6 opacity-0 group-hover:opacity-100 transition-opacity"
-								onClick={() => removeOption(i)}
+								onClick={() => removeOption(data.options.indexOf(opt))}
 							>
 								<HugeiconsIcon icon={Delete02Icon} size={14} />
 							</Button>
 							<div className="flex flex-col gap-1">
 								<span className="text-xs font-bold">{opt.name}</span>
 								<div className="flex flex-wrap gap-1">
-									{opt.values.map((v, vi) => (
-										<Badge key={vi} variant="secondary" className="text-[10px]">
+									{opt.values.map((v) => (
+										<Badge key={v} variant="secondary" className="text-[10px]">
 											{v}
 										</Badge>
 									))}
@@ -642,7 +679,7 @@ function StepVariants({
 												variant="outline"
 												size="sm"
 												className="h-6 text-[10px] px-2 rounded-full"
-												onClick={() => usePreset(p)}
+												onClick={() => handleUsePreset(p)}
 											>
 												{p.name}
 											</Button>
@@ -672,7 +709,7 @@ function StepVariants({
 						<div className="max-h-75 overflow-y-auto">
 							{data.combinations.map((combo, i) => (
 								<div
-									key={i}
+									key={combo.label}
 									className={`grid grid-cols-[1fr_2fr_1fr_1fr_auto] gap-2 items-center px-3 py-2 border-b last:border-b-0 ${!combo.selected ? "opacity-40" : ""}`}
 								>
 									<span className="font-medium truncate">{combo.label}</span>
@@ -699,7 +736,7 @@ function StepVariants({
 										value={combo.inventory}
 										onChange={(e) =>
 											updateCombination(i, {
-												inventory: parseInt(e.target.value) || 0,
+												inventory: parseInt(e.target.value, 10) || 0,
 											})
 										}
 										className="h-7 text-[10px]"
@@ -736,7 +773,7 @@ function StepVariants({
 				</div>
 				<div className="grid grid-cols-1 gap-3">
 					{data.media.map((m, i) => (
-						<Card key={i} className="p-3 flex gap-4 items-start">
+						<Card key={m.url || i} className="p-3 flex gap-4 items-start">
 							<div className="h-16 w-16 rounded bg-muted flex items-center justify-center overflow-hidden shrink-0">
 								{m.url ? (
 									<img
@@ -799,9 +836,9 @@ function StepVariants({
 										<Select
 											value={m.variantValue.value}
 											onValueChange={(v) => {
-												if (v) {
+												if (v && m.variantValue) {
 													updateMedia(i, {
-														variantValue: { ...m.variantValue!, value: v },
+														variantValue: { ...m.variantValue, value: v },
 													});
 												}
 											}}
@@ -846,12 +883,12 @@ function StepReview({
 	storeTags,
 }: {
 	data: WizardData;
-	categories: any[];
-	storeTags: any[];
+	categories: Category[];
+	storeTags: Tag[];
 }) {
 	const category = categories.find((c) => c.id === data.categoryId);
 	const subcategory = category?.subcategories.find(
-		(s: any) => s.id === data.subcategoryId,
+		(s) => s.id === data.subcategoryId,
 	);
 	const selectedTags = storeTags.filter((t) => data.tagIds.includes(t.id));
 	const activeVariants = data.combinations.filter((c) => c.selected);
@@ -901,9 +938,9 @@ function StepReview({
 						Images ({data.media.length})
 					</Label>
 					<div className="flex flex-wrap gap-2">
-						{data.media.map((m, i) => (
+						{data.media.map((m) => (
 							<div
-								key={i}
+								key={m.url}
 								className="h-12 w-12 rounded border bg-muted overflow-hidden"
 							>
 								<img
@@ -934,9 +971,9 @@ function StepReview({
 						<span>Inventory</span>
 					</div>
 					<div className="max-h-50 overflow-y-auto">
-						{activeVariants.map((v, i) => (
+						{activeVariants.map((v) => (
 							<div
-								key={i}
+								key={v.label}
 								className="grid grid-cols-4 gap-2 px-3 py-1.5 border-b last:border-b-0"
 							>
 								<span className="font-medium">{v.label}</span>

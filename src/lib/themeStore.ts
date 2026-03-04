@@ -16,9 +16,7 @@ const applyTheme = (theme: Theme) => {
 	if (typeof document === "undefined") return;
 	const root = document.documentElement;
 	const prefersDark =
-		typeof window !== "undefined" &&
-		window.matchMedia &&
-		window.matchMedia("(prefers-color-scheme: dark)").matches;
+		window?.matchMedia?.("(prefers-color-scheme: dark)").matches;
 	const dark = theme === "dark" || (theme === "system" && prefersDark);
 
 	if (dark) root.classList.add("dark");
@@ -32,32 +30,35 @@ const useThemeStore = create<ThemeState>((set, get) => ({
 		if (typeof window !== "undefined") {
 			try {
 				localStorage.setItem("theme", theme);
-			} catch (e) {}
+			} catch (_e) {}
 		}
 
 		applyTheme(theme);
 
-		if (typeof window !== "undefined" && window.matchMedia) {
+		if (window?.matchMedia) {
 			const mq = window.matchMedia("(prefers-color-scheme: dark)");
 
 			// Remove existing handler if present
 			if (mediaQueryHandler) {
 				try {
-					mq.removeEventListener &&
-						mq.removeEventListener("change", mediaQueryHandler);
-				} catch (e) {}
+					mq.removeEventListener?.("change", mediaQueryHandler);
+				} catch (_e) {}
 				try {
-					mq.removeListener && (mq.removeListener as any)(mediaQueryHandler);
-				} catch (e) {}
+					if (mq.removeListener) {
+						(mq.removeListener as (h: () => void) => void)(mediaQueryHandler);
+					}
+				} catch (_e) {}
 			}
 
 			// Create and store new handler
 			mediaQueryHandler = () => applyTheme(get().theme);
 			try {
-				mq.addEventListener
-					? mq.addEventListener("change", mediaQueryHandler)
-					: (mq.addListener as any)(mediaQueryHandler);
-			} catch (e) {}
+				if (mq.addEventListener) {
+					mq.addEventListener("change", mediaQueryHandler);
+				} else if (mq.addListener) {
+					(mq.addListener as (h: () => void) => void)(mediaQueryHandler);
+				}
+			} catch (_e) {}
 		}
 	},
 
@@ -69,7 +70,7 @@ const useThemeStore = create<ThemeState>((set, get) => ({
 			if (raw && ALLOWED_THEMES.includes(raw as Theme)) {
 				stored = raw as Theme;
 			}
-		} catch (e) {
+		} catch (_e) {
 			stored = null;
 		}
 
@@ -78,31 +79,30 @@ const useThemeStore = create<ThemeState>((set, get) => ({
 
 		applyTheme(theme);
 
-		if (
-			theme === "system" &&
-			typeof window !== "undefined" &&
-			window.matchMedia
-		) {
+		if (theme === "system" && window?.matchMedia) {
 			const mq = window.matchMedia("(prefers-color-scheme: dark)");
 
 			// Remove existing handler if present
 			if (systemThemeHandler) {
 				try {
-					mq.removeEventListener &&
-						mq.removeEventListener("change", systemThemeHandler);
-				} catch (e) {}
+					mq.removeEventListener?.("change", systemThemeHandler);
+				} catch (_e) {}
 				try {
-					mq.removeListener && (mq.removeListener as any)(systemThemeHandler);
-				} catch (e) {}
+					if (mq.removeListener) {
+						(mq.removeListener as (h: () => void) => void)(systemThemeHandler);
+					}
+				} catch (_e) {}
 			}
 
 			// Create and store new handler
 			systemThemeHandler = () => applyTheme(get().theme);
 			try {
-				mq.addEventListener
-					? mq.addEventListener("change", systemThemeHandler)
-					: (mq.addListener as any)(systemThemeHandler);
-			} catch (e) {}
+				if (mq.addEventListener) {
+					mq.addEventListener("change", systemThemeHandler);
+				} else if (mq.addListener) {
+					(mq.addListener as (h: () => void) => void)(systemThemeHandler);
+				}
+			} catch (_e) {}
 		}
 	},
 }));

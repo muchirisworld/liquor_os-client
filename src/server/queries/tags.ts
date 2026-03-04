@@ -75,10 +75,18 @@ export const createTag = authFn
 
 			log.info("Created tag:", { id: newTag.id, name: newTag.name });
 			return newTag;
-		} catch (error: any) {
+		} catch (error: unknown) {
 			log.error("Failed to create tag", { error, name, storeId });
 
-			if (error?.cause?.code === "23503") {
+			if (
+				error &&
+				typeof error === "object" &&
+				"cause" in error &&
+				error.cause &&
+				typeof error.cause === "object" &&
+				"code" in error.cause &&
+				error.cause.code === "23503"
+			) {
 				throw new Error(
 					`Store with ID "${storeId}" does not exist. Please create the store first.`,
 				);

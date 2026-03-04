@@ -74,7 +74,7 @@ export function useSidebarItems(): Array<SidebarNavItem> {
 			[DashboardRoute, SidebarNavItemConfig]
 		>
 	)
-		.filter(([_, x]) => x.kind == "item")
+		.filter(([_, x]) => x.kind === "item")
 		.map(([route, item]) => ({
 			...item,
 			isActive: location === route,

@@ -18,7 +18,7 @@ const Header = ({ isAuthenticated }: { isAuthenticated: boolean }) => {
 		>
 			<nav className="mx-auto flex h-14 w-full max-w-5xl items-center justify-between px-4">
 				<div className="flex items-center gap-5">
-					<a className="rounded-md px-3 py-2.5 hover:bg-accent" href="#">
+					<a className="rounded-md px-3 py-2.5 hover:bg-accent" href="/">
 						<Logo className="h-4" />
 					</a>
 					<DesktopNav />

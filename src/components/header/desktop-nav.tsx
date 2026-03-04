@@ -37,7 +37,7 @@ const DesktopNav = () => {
 								Interested?{" "}
 								<a
 									className="font-medium text-foreground hover:underline"
-									href="#"
+									href="/demo"
 								>
 									Schedule a demo
 								</a>
@@ -80,11 +80,8 @@ const DesktopNav = () => {
 				</NavigationMenuItem>
 				<NavigationMenuLink
 					className="px-4"
-					render={<a className="rounded-md p-2 hover:bg-accent" href="#" />}
-					// nativeButton={false}
-				>
-					Pricing
-				</NavigationMenuLink>
+					render={<a className="rounded-md p-2 hover:bg-accent" href="/pricing">Pricing</a>}
+				/>
 			</NavigationMenuList>
 		</NavigationMenu>
 	);

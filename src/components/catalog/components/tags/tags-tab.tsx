@@ -1,5 +1,4 @@
-import { useAuth } from "@clerk/tanstack-react-start";
-import { PlusSignIcon, Save, Trash } from "@hugeicons/core-free-icons";
+import { Save, Trash } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { useForm } from "@tanstack/react-form";
 import { useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
@@ -23,7 +22,6 @@ import {
 } from "@/server/queries/tags";
 
 export function TagsTab() {
-	const { orgId } = useAuth();
 	const { data: tags } = useSuspenseQuery({
 		queryKey: ["tags"],
 		queryFn: () => getTags(),
@@ -95,8 +93,12 @@ export function TagsTab() {
 							</CardHeader>
 							<CardContent>
 								<div className="flex flex-wrap gap-1">
-									{preset.options.map((opt, i) => (
-										<Badge key={i} variant="outline" className="text-[10px]">
+									{preset.options.map((opt) => (
+										<Badge
+											key={opt}
+											variant="outline"
+											className="text-[10px]"
+										>
 											{opt}
 										</Badge>
 									))}
@@ -152,9 +154,8 @@ function CreateTagForm() {
 					}}
 					className="flex gap-2 items-end"
 				>
-					<form.Field
-						name="name"
-						children={({ state, handleChange }) => (
+					<form.Field name="name">
+						{({ state, handleChange }) => (
 							<div className="flex-1">
 								<Input
 									value={state.value}
@@ -164,7 +165,7 @@ function CreateTagForm() {
 								/>
 							</div>
 						)}
-					/>
+					</form.Field>
 					<Button type="submit" disabled={isSubmitting} size="sm">
 						Add
 					</Button>

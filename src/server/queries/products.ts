@@ -78,10 +78,12 @@ export const getProducts = authFn.handler(async ({ context }) => {
 
 		log.info(`Found ${productsQueried.length} products`);
 		return productsQueried;
-	} catch (error: any) {
+	} catch (error: unknown) {
+		const message = error instanceof Error ? error.message : String(error);
+		const stack = error instanceof Error ? error.stack : undefined;
 		log.error("Failed to fetch products", {
-			message: error?.message,
-			stack: error?.stack,
+			message,
+			stack,
 			orgId,
 		});
 		throw new Error("Failed to fetch products. Please try again.");
@@ -102,10 +104,12 @@ export const getCategories = authFn.handler(async () => {
 
 		log.info(`Found ${categoriesQueried.length} categories`);
 		return categoriesQueried;
-	} catch (error: any) {
+	} catch (error: unknown) {
+		const message = error instanceof Error ? error.message : String(error);
+		const stack = error instanceof Error ? error.stack : undefined;
 		log.error("Failed to fetch categories", {
-			message: error?.message,
-			stack: error?.stack,
+			message,
+			stack,
 		});
 		throw new Error("Failed to fetch categories. Please try again.");
 	}
@@ -128,10 +132,12 @@ export const getStoreTags = authFn.handler(async ({ context }) => {
 
 		log.info(`Found ${tagsQueried.length} tags`);
 		return tagsQueried;
-	} catch (error: any) {
+	} catch (error: unknown) {
+		const message = error instanceof Error ? error.message : String(error);
+		const stack = error instanceof Error ? error.stack : undefined;
 		log.error("Failed to fetch tags", {
-			message: error?.message,
-			stack: error?.stack,
+			message,
+			stack,
 			orgId,
 		});
 		throw new Error("Failed to fetch tags. Please try again.");
@@ -319,10 +325,12 @@ export const createProduct = authFn
 
 			log.info("Product created successfully:", { id: result.id });
 			return result;
-		} catch (error: any) {
+		} catch (error: unknown) {
+			const message = error instanceof Error ? error.message : String(error);
+			const stack = error instanceof Error ? error.stack : undefined;
 			log.error("Failed to create product", {
-				message: error?.message,
-				stack: error?.stack,
+				message,
+				stack,
 				name: data.name,
 			});
 			throw new Error("Failed to create product. Please try again.");

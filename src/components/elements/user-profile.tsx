@@ -8,7 +8,7 @@ import {
 } from "@hugeicons/core-free-icons";
 import type { IconSvgElement } from "@hugeicons/react";
 import { HugeiconsIcon } from "@hugeicons/react";
-import { useEffect } from "react";
+import { useEffect, useId } from "react";
 import {
 	DropdownMenuContent,
 	DropdownMenuGroup,
@@ -62,14 +62,18 @@ const profileDropdownItems: Array<ProfileDropdownItem> = [
 
 export function UserProfile() {
 	const { signOut } = useAuth();
-	const theme = useThemeStore((s: any) => s.theme);
-	const setTheme = useThemeStore((s: any) => s.setTheme);
+	const theme = useThemeStore((s) => s.theme);
+	const setTheme = useThemeStore((s) => s.setTheme);
+
+	const lightId = useId();
+	const darkId = useId();
+	const systemId = useId();
 
 	useEffect(() => {
 		// initialize theme on mount (reads localStorage and applies class)
 		try {
 			useThemeStore.getState().init();
-		} catch (e) {}
+		} catch (_e) {}
 	}, []);
 
 	const handleThemeChange = (value: unknown) => {
@@ -118,16 +122,16 @@ export function UserProfile() {
 								onValueChange={handleThemeChange}
 							>
 								<DropdownMenuItem className="flex items-center hover:bg-muted">
-									<RadioGroupItem id="theme-1" value="1" />
-									<Label htmlFor="theme-1">Light</Label>
+									<RadioGroupItem id={lightId} value="1" />
+									<Label htmlFor={lightId}>Light</Label>
 								</DropdownMenuItem>
 								<DropdownMenuItem className="flex items-center hover:bg-muted">
-									<RadioGroupItem id="theme-2" value="2" />
-									<Label htmlFor="theme-2">Dark</Label>
+									<RadioGroupItem id={darkId} value="2" />
+									<Label htmlFor={darkId}>Dark</Label>
 								</DropdownMenuItem>
 								<DropdownMenuItem className="flex items-center hover:bg-muted">
-									<RadioGroupItem id="theme-3" value="3" />
-									<Label htmlFor="theme-3">System</Label>
+									<RadioGroupItem id={systemId} value="3" />
+									<Label htmlFor={systemId}>System</Label>
 								</DropdownMenuItem>
 							</RadioGroup>
 						</DropdownMenuSubContent>

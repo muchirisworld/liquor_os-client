@@ -32,7 +32,7 @@ const AppSidebar = () => {
 	const { user } = useUser();
 	const { open } = useSidebar();
 	const sidebarNavItems = useSidebarItems();
-	const mainNavItems = sidebarNavItems.filter((x) => x.kind == "item");
+	const mainNavItems = sidebarNavItems.filter((x) => x.kind === "item");
 
 	return (
 		<Sidebar collapsible="icon">

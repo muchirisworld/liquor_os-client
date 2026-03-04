@@ -43,7 +43,7 @@ function RouteComponent() {
 				<Button
 					className="absolute top-7 left-5"
 					variant="ghost"
-					render={<a href="#" />}
+					render={<a href="/">Back to Home</a>}
 					nativeButton={false}
 				>
 					<HugeiconsIcon icon={ChevronLeft} />

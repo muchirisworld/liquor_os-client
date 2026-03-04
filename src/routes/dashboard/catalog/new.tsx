@@ -44,7 +44,6 @@ function CreateProductPage() {
 							queryClient.invalidateQueries({ queryKey: ["products"] });
 							navigate({
 								to: "/dashboard/catalog",
-								search: { activeTab: "products" } as any,
 							});
 						}}
 						onCancel={() => {

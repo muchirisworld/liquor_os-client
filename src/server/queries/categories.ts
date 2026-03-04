@@ -53,10 +53,12 @@ export const getCategoriesWithSubs = authFn.handler(async () => {
 
 		log.info(`Found ${result.length} categories`);
 		return result;
-	} catch (error: any) {
+	} catch (error: unknown) {
+		const message = error instanceof Error ? error.message : String(error);
+		const stack = error instanceof Error ? error.stack : undefined;
 		log.error("Failed to fetch categories", {
-			message: error?.message,
-			stack: error?.stack,
+			message,
+			stack,
 		});
 		throw new Error("Failed to fetch categories. Please try again.");
 	}
@@ -88,14 +90,24 @@ export const createCategory = authFn
 				name: newCategory.name,
 			});
 			return newCategory;
-		} catch (error: any) {
+		} catch (error: unknown) {
+			const message = error instanceof Error ? error.message : String(error);
+			const stack = error instanceof Error ? error.stack : undefined;
 			log.error("Failed to create category", {
-				message: error?.message,
-				stack: error?.stack,
+				message,
+				stack,
 				name,
 			});
 
-			if (error?.cause?.code === "23505") {
+			if (
+				error &&
+				typeof error === "object" &&
+				"cause" in error &&
+				error.cause &&
+				typeof error.cause === "object" &&
+				"code" in error.cause &&
+				error.cause.code === "23505"
+			) {
 				throw new Error(
 					`Category "${name}" already exists. Please choose a different name.`,
 				);
@@ -139,14 +151,24 @@ export const updateCategory = authFn
 
 			log.info("Updated category:", { id: updated.id });
 			return updated;
-		} catch (error: any) {
+		} catch (error: unknown) {
+			const message = error instanceof Error ? error.message : String(error);
+			const stack = error instanceof Error ? error.stack : undefined;
 			log.error("Failed to update category", {
-				message: error?.message,
-				stack: error?.stack,
+				message,
+				stack,
 				id,
 			});
 
-			if (error?.cause?.code === "23505") {
+			if (
+				error &&
+				typeof error === "object" &&
+				"cause" in error &&
+				error.cause &&
+				typeof error.cause === "object" &&
+				"code" in error.cause &&
+				error.cause.code === "23505"
+			) {
 				throw new Error(
 					`Category "${name}" already exists. Please choose a different name.`,
 				);
@@ -174,10 +196,12 @@ export const deleteCategory = authFn
 
 			log.info("Deleted category:", id);
 			return { success: true };
-		} catch (error: any) {
+		} catch (error: unknown) {
+			const message = error instanceof Error ? error.message : String(error);
+			const stack = error instanceof Error ? error.stack : undefined;
 			log.error("Failed to delete category", {
-				message: error?.message,
-				stack: error?.stack,
+				message,
+				stack,
 				id,
 			});
 			throw new Error("Failed to delete category. Please try again.");
@@ -213,15 +237,25 @@ export const createSubcategory = authFn
 
 			log.info("Created subcategory:", { id: newSub.id, name: newSub.name });
 			return newSub;
-		} catch (error: any) {
+		} catch (error: unknown) {
+			const message = error instanceof Error ? error.message : String(error);
+			const stack = error instanceof Error ? error.stack : undefined;
 			log.error("Failed to create subcategory", {
-				message: error?.message,
-				stack: error?.stack,
+				message,
+				stack,
 				name,
 				categoryId,
 			});
 
-			if (error?.cause?.code === "23505") {
+			if (
+				error &&
+				typeof error === "object" &&
+				"cause" in error &&
+				error.cause &&
+				typeof error.cause === "object" &&
+				"code" in error.cause &&
+				error.cause.code === "23505"
+			) {
 				throw new Error(
 					`Subcategory "${name}" already exists. Please choose a different name.`,
 				);
@@ -265,14 +299,24 @@ export const updateSubcategory = authFn
 
 			log.info("Updated subcategory:", { id: updated.id });
 			return updated;
-		} catch (error: any) {
+		} catch (error: unknown) {
+			const message = error instanceof Error ? error.message : String(error);
+			const stack = error instanceof Error ? error.stack : undefined;
 			log.error("Failed to update subcategory", {
-				message: error?.message,
-				stack: error?.stack,
+				message,
+				stack,
 				id,
 			});
 
-			if (error?.cause?.code === "23505") {
+			if (
+				error &&
+				typeof error === "object" &&
+				"cause" in error &&
+				error.cause &&
+				typeof error.cause === "object" &&
+				"code" in error.cause &&
+				error.cause.code === "23505"
+			) {
 				throw new Error(
 					`Subcategory "${name}" already exists. Please choose a different name.`,
 				);
@@ -300,10 +344,12 @@ export const deleteSubcategory = authFn
 
 			log.info("Deleted subcategory:", id);
 			return { success: true };
-		} catch (error: any) {
+		} catch (error: unknown) {
+			const message = error instanceof Error ? error.message : String(error);
+			const stack = error instanceof Error ? error.stack : undefined;
 			log.error("Failed to delete subcategory", {
-				message: error?.message,
-				stack: error?.stack,
+				message,
+				stack,
 				id,
 			});
 			throw new Error("Failed to delete subcategory. Please try again.");

@@ -8,7 +8,7 @@ import {
 } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
-import { useEffect, useState } from "react";
+import { useId, useEffect, useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -72,8 +72,8 @@ export function CategoriesTab() {
 		try {
 			await deleteCategory({ data: { id } });
 			queryClient.invalidateQueries({ queryKey: ["categoriesWithSubs"] });
-		} catch (e: any) {
-			alert(e.message);
+		} catch (e: unknown) {
+			alert(e instanceof Error ? e.message : String(e));
 		}
 	};
 
@@ -216,8 +216,8 @@ function SubcategoryList({
 			await createSubcategory({ data: { name: newName.trim(), categoryId } });
 			setNewName("");
 			queryClient.invalidateQueries({ queryKey: ["categoriesWithSubs"] });
-		} catch (e: any) {
-			alert(e.message);
+		} catch (e: unknown) {
+			alert(e instanceof Error ? e.message : String(e));
 		}
 	};
 
@@ -227,8 +227,8 @@ function SubcategoryList({
 			await updateSubcategory({ data: { id, name: editName.trim() } });
 			setEditingId(null);
 			queryClient.invalidateQueries({ queryKey: ["categoriesWithSubs"] });
-		} catch (e: any) {
-			alert(e.message);
+		} catch (e: unknown) {
+			alert(e instanceof Error ? e.message : String(e));
 		}
 	};
 
@@ -237,8 +237,8 @@ function SubcategoryList({
 		try {
 			await deleteSubcategory({ data: { id } });
 			queryClient.invalidateQueries({ queryKey: ["categoriesWithSubs"] });
-		} catch (e: any) {
-			alert(e.message);
+		} catch (e: unknown) {
+			alert(e instanceof Error ? e.message : String(e));
 		}
 	};
 
@@ -350,6 +350,8 @@ function CategorySheet({
 	editing: { id: string; name: string; description: string | null } | null;
 }) {
 	const queryClient = useQueryClient();
+	const nameId = useId();
+	const descId = useId();
 	const [name, setName] = useState("");
 	const [description, setDescription] = useState("");
 	const [saving, setSaving] = useState(false);
@@ -383,8 +385,8 @@ function CategorySheet({
 			}
 			queryClient.invalidateQueries({ queryKey: ["categoriesWithSubs"] });
 			onOpenChange(false);
-		} catch (e: any) {
-			alert(e.message);
+		} catch (e: unknown) {
+			alert(e instanceof Error ? e.message : String(e));
 		} finally {
 			setSaving(false);
 		}
@@ -404,10 +406,11 @@ function CategorySheet({
 
 				<div className="p-4 space-y-4">
 					<div className="space-y-2">
-						<label className="text-xs font-medium">
+						<label htmlFor={nameId} className="text-xs font-medium">
 							Name <span className="text-destructive">*</span>
 						</label>
 						<Input
+							id={nameId}
 							value={name}
 							onChange={(e) => setName(e.target.value)}
 							placeholder="e.g., Whisky, Wines, Beer"
@@ -415,8 +418,11 @@ function CategorySheet({
 					</div>
 
 					<div className="space-y-2">
-						<label className="text-xs font-medium">Description</label>
+						<label htmlFor={descId} className="text-xs font-medium">
+							Description
+						</label>
 						<Textarea
+							id={descId}
 							value={description}
 							onChange={(e) => setDescription(e.target.value)}
 							placeholder="Optional description…"

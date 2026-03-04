@@ -12,13 +12,13 @@ const items = [
 
 export default function ThemeSwitcher() {
 	const id = useId();
-	const theme = useThemeStore((s: any) => s.theme);
-	const setTheme = useThemeStore((s: any) => s.setTheme);
+	const theme = useThemeStore((s) => s.theme);
+	const setTheme = useThemeStore((s) => s.setTheme);
 
 	useEffect(() => {
 		try {
 			useThemeStore.getState().init();
-		} catch (e) {}
+		} catch (_e) {}
 	}, []);
 
 	const handleThemeChange = (value: unknown) => {
@@ -47,7 +47,7 @@ export default function ThemeSwitcher() {
 			onValueChange={handleThemeChange}
 		>
 			{items.map((item) => (
-				<label key={`${id}-${item.value}`}>
+				<label key={`${id}-${item.value}`} htmlFor={`${id}-${item.value}`}>
 					<RadioGroupItem
 						className="peer sr-only after:absolute after:inset-0"
 						id={`${id}-${item.value}`}

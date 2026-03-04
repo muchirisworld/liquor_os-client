@@ -1,6 +1,6 @@
 import { Cancel, Menu } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
-import { useEffect, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { createPortal } from "react-dom";
 import { LinkItem } from "@/components/header/link-item";
 import {
@@ -15,6 +15,7 @@ import { cn } from "@/lib/utils";
 const MobileNav = () => {
 	const [open, setOpen] = useState(false);
 	const { isMobile } = useMediaQuery();
+	const menuId = useId();
 
 	// 🚫 Disable body scroll when open
 	useEffect(() => {
@@ -32,7 +33,7 @@ const MobileNav = () => {
 	return (
 		<>
 			<Button
-				aria-controls="mobile-menu"
+				aria-controls={menuId}
 				aria-expanded={open}
 				aria-label="Toggle menu"
 				className="md:hidden"
@@ -68,7 +69,7 @@ const MobileNav = () => {
 							"bg-background/95 backdrop-blur-sm supports-backdrop-filter:bg-background/50",
 							"fixed top-14 right-0 bottom-0 left-0 z-40 flex flex-col overflow-hidden border-t md:hidden",
 						)}
-						id="mobile-menu"
+						id={menuId}
 					>
 						<div
 							className={cn(
