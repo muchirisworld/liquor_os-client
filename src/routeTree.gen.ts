@@ -13,14 +13,10 @@ import { Route as DashboardRouteRouteImport } from './routes/dashboard/route'
 import { Route as AuthRouteRouteImport } from './routes/auth/route'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as DashboardIndexRouteImport } from './routes/dashboard/index'
-import { Route as DashboardOrdersIndexRouteImport } from './routes/dashboard/orders/index'
-import { Route as DashboardInventoryIndexRouteImport } from './routes/dashboard/inventory/index'
-import { Route as DashboardClientsIndexRouteImport } from './routes/dashboard/clients/index'
 import { Route as DashboardCatalogIndexRouteImport } from './routes/dashboard/catalog/index'
 import { Route as AuthSignUpIndexRouteImport } from './routes/auth/sign-up/index'
 import { Route as AuthSignInIndexRouteImport } from './routes/auth/sign-in/index'
 import { Route as AuthCreateOrgIndexRouteImport } from './routes/auth/create-org/index'
-import { Route as DashboardCatalogNewRouteImport } from './routes/dashboard/catalog/new'
 import { Route as AuthSignInTasksChooseOrganizationIndexRouteImport } from './routes/auth/sign-in/tasks/choose-organization/index'
 
 const DashboardRouteRoute = DashboardRouteRouteImport.update({
@@ -43,21 +39,6 @@ const DashboardIndexRoute = DashboardIndexRouteImport.update({
   path: '/',
   getParentRoute: () => DashboardRouteRoute,
 } as any)
-const DashboardOrdersIndexRoute = DashboardOrdersIndexRouteImport.update({
-  id: '/orders/',
-  path: '/orders/',
-  getParentRoute: () => DashboardRouteRoute,
-} as any)
-const DashboardInventoryIndexRoute = DashboardInventoryIndexRouteImport.update({
-  id: '/inventory/',
-  path: '/inventory/',
-  getParentRoute: () => DashboardRouteRoute,
-} as any)
-const DashboardClientsIndexRoute = DashboardClientsIndexRouteImport.update({
-  id: '/clients/',
-  path: '/clients/',
-  getParentRoute: () => DashboardRouteRoute,
-} as any)
 const DashboardCatalogIndexRoute = DashboardCatalogIndexRouteImport.update({
   id: '/catalog/',
   path: '/catalog/',
@@ -78,11 +59,6 @@ const AuthCreateOrgIndexRoute = AuthCreateOrgIndexRouteImport.update({
   path: '/create-org/',
   getParentRoute: () => AuthRouteRoute,
 } as any)
-const DashboardCatalogNewRoute = DashboardCatalogNewRouteImport.update({
-  id: '/catalog/new',
-  path: '/catalog/new',
-  getParentRoute: () => DashboardRouteRoute,
-} as any)
 const AuthSignInTasksChooseOrganizationIndexRoute =
   AuthSignInTasksChooseOrganizationIndexRouteImport.update({
     id: '/sign-in/tasks/choose-organization/',
@@ -95,28 +71,20 @@ export interface FileRoutesByFullPath {
   '/auth': typeof AuthRouteRouteWithChildren
   '/dashboard': typeof DashboardRouteRouteWithChildren
   '/dashboard/': typeof DashboardIndexRoute
-  '/dashboard/catalog/new': typeof DashboardCatalogNewRoute
   '/auth/create-org': typeof AuthCreateOrgIndexRoute
   '/auth/sign-in': typeof AuthSignInIndexRoute
   '/auth/sign-up': typeof AuthSignUpIndexRoute
   '/dashboard/catalog': typeof DashboardCatalogIndexRoute
-  '/dashboard/clients': typeof DashboardClientsIndexRoute
-  '/dashboard/inventory': typeof DashboardInventoryIndexRoute
-  '/dashboard/orders': typeof DashboardOrdersIndexRoute
   '/auth/sign-in/tasks/choose-organization': typeof AuthSignInTasksChooseOrganizationIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRouteRouteWithChildren
   '/dashboard': typeof DashboardIndexRoute
-  '/dashboard/catalog/new': typeof DashboardCatalogNewRoute
   '/auth/create-org': typeof AuthCreateOrgIndexRoute
   '/auth/sign-in': typeof AuthSignInIndexRoute
   '/auth/sign-up': typeof AuthSignUpIndexRoute
   '/dashboard/catalog': typeof DashboardCatalogIndexRoute
-  '/dashboard/clients': typeof DashboardClientsIndexRoute
-  '/dashboard/inventory': typeof DashboardInventoryIndexRoute
-  '/dashboard/orders': typeof DashboardOrdersIndexRoute
   '/auth/sign-in/tasks/choose-organization': typeof AuthSignInTasksChooseOrganizationIndexRoute
 }
 export interface FileRoutesById {
@@ -125,14 +93,10 @@ export interface FileRoutesById {
   '/auth': typeof AuthRouteRouteWithChildren
   '/dashboard': typeof DashboardRouteRouteWithChildren
   '/dashboard/': typeof DashboardIndexRoute
-  '/dashboard/catalog/new': typeof DashboardCatalogNewRoute
   '/auth/create-org/': typeof AuthCreateOrgIndexRoute
   '/auth/sign-in/': typeof AuthSignInIndexRoute
   '/auth/sign-up/': typeof AuthSignUpIndexRoute
   '/dashboard/catalog/': typeof DashboardCatalogIndexRoute
-  '/dashboard/clients/': typeof DashboardClientsIndexRoute
-  '/dashboard/inventory/': typeof DashboardInventoryIndexRoute
-  '/dashboard/orders/': typeof DashboardOrdersIndexRoute
   '/auth/sign-in/tasks/choose-organization/': typeof AuthSignInTasksChooseOrganizationIndexRoute
 }
 export interface FileRouteTypes {
@@ -142,28 +106,20 @@ export interface FileRouteTypes {
     | '/auth'
     | '/dashboard'
     | '/dashboard/'
-    | '/dashboard/catalog/new'
     | '/auth/create-org'
     | '/auth/sign-in'
     | '/auth/sign-up'
     | '/dashboard/catalog'
-    | '/dashboard/clients'
-    | '/dashboard/inventory'
-    | '/dashboard/orders'
     | '/auth/sign-in/tasks/choose-organization'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/auth'
     | '/dashboard'
-    | '/dashboard/catalog/new'
     | '/auth/create-org'
     | '/auth/sign-in'
     | '/auth/sign-up'
     | '/dashboard/catalog'
-    | '/dashboard/clients'
-    | '/dashboard/inventory'
-    | '/dashboard/orders'
     | '/auth/sign-in/tasks/choose-organization'
   id:
     | '__root__'
@@ -171,14 +127,10 @@ export interface FileRouteTypes {
     | '/auth'
     | '/dashboard'
     | '/dashboard/'
-    | '/dashboard/catalog/new'
     | '/auth/create-org/'
     | '/auth/sign-in/'
     | '/auth/sign-up/'
     | '/dashboard/catalog/'
-    | '/dashboard/clients/'
-    | '/dashboard/inventory/'
-    | '/dashboard/orders/'
     | '/auth/sign-in/tasks/choose-organization/'
   fileRoutesById: FileRoutesById
 }
@@ -218,27 +170,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardIndexRouteImport
       parentRoute: typeof DashboardRouteRoute
     }
-    '/dashboard/orders/': {
-      id: '/dashboard/orders/'
-      path: '/orders'
-      fullPath: '/dashboard/orders'
-      preLoaderRoute: typeof DashboardOrdersIndexRouteImport
-      parentRoute: typeof DashboardRouteRoute
-    }
-    '/dashboard/inventory/': {
-      id: '/dashboard/inventory/'
-      path: '/inventory'
-      fullPath: '/dashboard/inventory'
-      preLoaderRoute: typeof DashboardInventoryIndexRouteImport
-      parentRoute: typeof DashboardRouteRoute
-    }
-    '/dashboard/clients/': {
-      id: '/dashboard/clients/'
-      path: '/clients'
-      fullPath: '/dashboard/clients'
-      preLoaderRoute: typeof DashboardClientsIndexRouteImport
-      parentRoute: typeof DashboardRouteRoute
-    }
     '/dashboard/catalog/': {
       id: '/dashboard/catalog/'
       path: '/catalog'
@@ -266,13 +197,6 @@ declare module '@tanstack/react-router' {
       fullPath: '/auth/create-org'
       preLoaderRoute: typeof AuthCreateOrgIndexRouteImport
       parentRoute: typeof AuthRouteRoute
-    }
-    '/dashboard/catalog/new': {
-      id: '/dashboard/catalog/new'
-      path: '/catalog/new'
-      fullPath: '/dashboard/catalog/new'
-      preLoaderRoute: typeof DashboardCatalogNewRouteImport
-      parentRoute: typeof DashboardRouteRoute
     }
     '/auth/sign-in/tasks/choose-organization/': {
       id: '/auth/sign-in/tasks/choose-organization/'
@@ -305,20 +229,12 @@ const AuthRouteRouteWithChildren = AuthRouteRoute._addFileChildren(
 
 interface DashboardRouteRouteChildren {
   DashboardIndexRoute: typeof DashboardIndexRoute
-  DashboardCatalogNewRoute: typeof DashboardCatalogNewRoute
   DashboardCatalogIndexRoute: typeof DashboardCatalogIndexRoute
-  DashboardClientsIndexRoute: typeof DashboardClientsIndexRoute
-  DashboardInventoryIndexRoute: typeof DashboardInventoryIndexRoute
-  DashboardOrdersIndexRoute: typeof DashboardOrdersIndexRoute
 }
 
 const DashboardRouteRouteChildren: DashboardRouteRouteChildren = {
   DashboardIndexRoute: DashboardIndexRoute,
-  DashboardCatalogNewRoute: DashboardCatalogNewRoute,
   DashboardCatalogIndexRoute: DashboardCatalogIndexRoute,
-  DashboardClientsIndexRoute: DashboardClientsIndexRoute,
-  DashboardInventoryIndexRoute: DashboardInventoryIndexRoute,
-  DashboardOrdersIndexRoute: DashboardOrdersIndexRoute,
 }
 
 const DashboardRouteRouteWithChildren = DashboardRouteRoute._addFileChildren(

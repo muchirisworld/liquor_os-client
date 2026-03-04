@@ -1,4 +1,4 @@
-import { Box, Cart, Chart, HomeIcon, Users } from "@hugeicons/core-free-icons";
+import { Box, HomeIcon } from "@hugeicons/core-free-icons";
 import type { IconSvgElement } from "@hugeicons/react";
 import { useRouterState } from "@tanstack/react-router";
 import type { FileRouteTypes } from "@/routeTree.gen";
@@ -43,24 +43,6 @@ export const dashboardNavConfig: Record<DashboardRoute, SidebarNavItemConfig> =
 			title: "Catalog",
 			url: "/dashboard/catalog",
 			icon: Box,
-		},
-		"/dashboard/orders": {
-			kind: "item",
-			title: "Orders",
-			url: "/dashboard/orders",
-			icon: Cart,
-		},
-		"/dashboard/clients": {
-			kind: "item",
-			title: "Clients",
-			url: "/dashboard/clients",
-			icon: Users,
-		},
-		"/dashboard/inventory": {
-			kind: "item",
-			title: "Inventory",
-			url: "/dashboard/inventory",
-			icon: Chart,
 		},
 	};
 
