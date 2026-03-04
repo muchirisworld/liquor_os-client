@@ -7,6 +7,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 
 import appCss from '../styles.css?url'
 import { NotFoundPage } from '@/components/elements/not-found'
+import { TooltipProvider } from '@/components/ui/tooltip'
 
 const getQueryClient = (() => {
   let browserQueryClient: QueryClient | undefined
@@ -63,7 +64,9 @@ function RootDocument({ children }: { children: React.ReactNode }) {
             <HeadContent />
           </head>
           <body>
-            {children}
+            <TooltipProvider>
+              {children}
+            </TooltipProvider>
             <TanStackDevtools
               config={{
                 position: 'bottom-right',

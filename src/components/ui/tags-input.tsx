@@ -11,7 +11,7 @@ function TagsInput({
   return (
     <TagsInputPrimitive.Root
       data-slot="tags-input"
-      className={cn("flex w-[380px] flex-col gap-2", className)}
+      className={cn("flex w-95 flex-col gap-2", className)}
       {...props}
     />
   );
